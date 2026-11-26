@@ -73,6 +73,12 @@ export default async function BusinessPage({
         <div className="rounded-2xl border border-line bg-white p-5">
           <p className="text-sm text-ink-muted">Waiting now</p>
           <p className="mt-1 text-3xl font-bold">{waitingCount ?? 0}</p>
+          <Link
+            href={`/dashboard/${businessId}/queue`}
+            className="mt-3 inline-block rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
+          >
+            Open live queue →
+          </Link>
         </div>
         <div className="rounded-2xl border border-line bg-white p-5">
           <p className="text-sm text-ink-muted">Queue status</p>

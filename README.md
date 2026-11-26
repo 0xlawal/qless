@@ -22,8 +22,10 @@ dashboard.
 | Business onboarding + services + queue open/pause | ✅ Done |
 | RLS multi-tenant isolation | ✅ Policy (apply `0002_row_level_security.sql` in Supabase) |
 | Queue engine (ordering, transitions, positions) | ✅ Pure logic + unit tests |
-| Public join page + tickets | ⬜ Phase 3–4 (route stubs exist) |
-| Employee live-queue dashboard | ⬜ Phase 3 (stub exists) |
+| Queue RPCs (join, call-next, transitions, ticket, cancel) | ✅ Apply `0003_queue_rpcs.sql` in Supabase |
+| Public join page (`/queue/[slug]`) | ✅ Done (idempotent joins) |
+| Live customer ticket (`/ticket/[token]`) | ✅ Done (realtime + poll fallback) |
+| Employee live-queue board | ✅ Done (call-next, serve, complete, skip, walk-ins, stats) |
 | Analytics + appointments | ⬜ Phase 6 |
 
 ## Database setup
