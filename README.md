@@ -8,22 +8,32 @@ medium-sized service businesses — barbershops, salons, repair shops, clinics
 and watch their position update live. Staff run the whole queue from one
 dashboard.
 
-> Status: **MVP in active development** (Phase 1 — foundation). Core queue
-> engine, realtime tickets and dashboard are being built milestone by
-> milestone. Anything not yet implemented is marked as such below — no
-> exaggerated claims.
+> Status: **MVP in active development** (Phase 2 — business management
+> live). Core queue engine, realtime tickets and staff board are being built
+> milestone by milestone. Anything not yet implemented is marked as such
+> below — no exaggerated claims.
 
 ## Features
 
 | Area | Status |
 | ---- | ------ |
 | Marketing homepage | ✅ Basic version |
-| Auth (Supabase) | ⬜ Wiring next (Phase 1) |
-| Business onboarding + services | ⬜ Phase 2 |
+| Auth (signup/login, session refresh) | ✅ Done |
+| Business onboarding + services + queue open/pause | ✅ Done |
+| RLS multi-tenant isolation | ✅ Policy (apply `0002_row_level_security.sql` in Supabase) |
 | Queue engine (ordering, transitions, positions) | ✅ Pure logic + unit tests |
-| Public join page + tickets | ⬜ Phase 4 (route stubs exist) |
-| Employee live-queue dashboard | ⬜ Phase 5 (stub exists) |
+| Public join page + tickets | ⬜ Phase 3–4 (route stubs exist) |
+| Employee live-queue dashboard | ⬜ Phase 3 (stub exists) |
 | Analytics + appointments | ⬜ Phase 6 |
+
+## Database setup
+
+Apply migrations in order in the Supabase SQL editor (or
+`supabase db push`):
+
+1. `supabase/migrations/0001_initial_schema.sql`
+2. `supabase/migrations/0002_row_level_security.sql` — multi-tenant RLS,
+   public reads for the live board, audit trail, realtime publication.
 
 ## Tech stack
 
