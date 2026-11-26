@@ -6,6 +6,9 @@ import {
   QueueToggle,
   ServiceList,
 } from "./service-manager";
+import { InviteForm, MemberList } from "./team";
+import { getTeam } from "./team-actions";
+import { QrCard } from "./qr-card";
 
 export default async function BusinessPage({
   params,
@@ -17,25 +20,28 @@ export default async function BusinessPage({
 
   const { data: business } = await supabase
     .from("businesses")
-    .select("id, name, slug, description, category, queue_open")
+    .select("id, name, slug, description, category, queue_open, owner_id")
     .eq("id", businessId)
     .single();
   if (!business) notFound();
 
-  const { data: services } = await supabase
-    .from("services")
-    .select("id, name, description, duration_minutes, is_active")
-    .eq("business_id", businessId)
-    .order("name");
-
-  const { count: waitingCount } = await supabase
-    .from("queue_entries")
-    .select("id", { count: "exact", head: true })
-    .eq("business_id", businessId)
-    .eq("status", "WAITING");
+  const [{ data: services }, { count: waitingCount }, team] =
+    await Promise.all([
+      supabase
+        .from("services")
+        .select("id, name, description, duration_minutes, is_active")
+        .eq("business_id", businessId)
+        .order("name"),
+      supabase
+        .from("queue_entries")
+        .select("id", { count: "exact", head: true })
+        .eq("business_id", businessId)
+        .eq("status", "WAITING"),
+      getTeam(businessId, business.owner_id as string),
+    ]);
 
   const canManage = role === "owner" || role === "manager";
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "";
+  const appUrl = (process.env.NEXT_PUBLIC_APP_URL ?? "").replace(/\/$/, "");
   const publicUrl = `${appUrl}/queue/${business.slug}`;
 
   return (
@@ -91,29 +97,55 @@ export default async function BusinessPage({
       </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
-        <div>
-          <h2 className="font-semibold">Services ({services?.length ?? 0})</h2>
-          <p className="mt-1 text-sm text-ink-muted">
-            Services power joining and wait estimates.
-            {!canManage && " Only owners/managers can change them."}
-          </p>
-          <ServiceList
-            businessId={businessId}
-            services={services ?? []}
-            canManage={canManage}
-          />
+        <div className="space-y-8">
+          <div>
+            <h2 className="font-semibold">
+              Services ({services?.length ?? 0})
+            </h2>
+            <p className="mt-1 text-sm text-ink-muted">
+              Services power joining and wait estimates.
+              {!canManage && " Only owners/managers can change them."}
+            </p>
+            <ServiceList
+              businessId={businessId}
+              services={services ?? []}
+              canManage={canManage}
+            />
+          </div>
+
+          <div>
+            <h2 className="font-semibold">Team ({team?.length ?? 0})</h2>
+            <p className="mt-1 text-sm text-ink-muted">
+              {canManage
+                ? "Add teammates by the email they signed up with."
+                : "Who can run this queue."}
+            </p>
+            <MemberList businessId={businessId} members={team ?? []} />
+          </div>
         </div>
-        {canManage ? (
-          <div className="h-fit rounded-2xl border border-line bg-white p-6">
-            <h2 className="font-semibold">Add a service</h2>
-            <AddServiceForm businessId={businessId} />
-          </div>
-        ) : (
-          <div className="h-fit rounded-2xl border border-line bg-white p-6 text-sm text-ink-muted">
-            Staff can run the queue board (Phase 3). Service setup needs an
-            owner or manager.
-          </div>
-        )}
+
+        <div className="space-y-6">
+          {canManage ? (
+            <div className="h-fit rounded-2xl border border-line bg-white p-6">
+              <h2 className="font-semibold">Add a service</h2>
+              <AddServiceForm businessId={businessId} />
+            </div>
+          ) : (
+            <div className="h-fit rounded-2xl border border-line bg-white p-6 text-sm text-ink-muted">
+              Staff can run the queue board. Service setup needs an owner or
+              manager.
+            </div>
+          )}
+
+          <QrCard url={publicUrl} businessName={business.name} />
+
+          {canManage && (
+            <div className="h-fit rounded-2xl border border-line bg-white p-6">
+              <h2 className="font-semibold">Invite teammate</h2>
+              <InviteForm businessId={businessId} viewerRole={role} />
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -26,6 +26,8 @@ dashboard.
 | Public join page (`/queue/[slug]`) | ✅ Done (idempotent joins) |
 | Live customer ticket (`/ticket/[token]`) | ✅ Done (realtime + poll fallback) |
 | Employee live-queue board | ✅ Done (call-next, serve, complete, skip, walk-ins, stats) |
+| Team invites (staff/manager by email) | ✅ Done (apply `0004_profile_lookup.sql` in Supabase) |
+| Printable shop QR code | ✅ Done (on business page) |
 | Analytics + appointments | ⬜ Phase 6 |
 
 ## Database setup
