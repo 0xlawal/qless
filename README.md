@@ -28,7 +28,9 @@ dashboard.
 | Employee live-queue board | ✅ Done (call-next, serve, complete, skip, walk-ins, stats) |
 | Team invites (staff/manager by email) | ✅ Done (apply `0004_profile_lookup.sql` in Supabase) |
 | Printable shop QR code | ✅ Done (on business page) |
-| Analytics + appointments | ⬜ Phase 6 |
+| Analytics dashboard (14-day volume, waits, peak hours, services) | ✅ Done |
+| Business hours editor | ✅ Done |
+| Appointments (booking + staff board) | ✅ Done (apply `0005_appointments.sql` in Supabase) |
 
 ## Database setup
 
