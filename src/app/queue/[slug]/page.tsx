@@ -80,7 +80,15 @@ export default async function PublicQueuePage({
           />
         </div>
 
-        <p className="mt-6 text-center text-xs text-ink-muted">
+        <p className="mt-4 text-center text-sm">
+          <Link
+            href={`/book/${slug}`}
+            className="font-semibold text-accent hover:underline"
+          >
+            Or book an appointment ahead →
+          </Link>
+        </p>
+        <p className="mt-3 text-center text-xs text-ink-muted">
           No account needed. Keep your ticket link — it&apos;s your proof of
           place.
         </p>

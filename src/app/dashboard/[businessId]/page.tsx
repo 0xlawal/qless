@@ -9,6 +9,7 @@ import {
 import { InviteForm, MemberList } from "./team";
 import { getTeam } from "./team-actions";
 import { QrCard } from "./qr-card";
+import { HoursForm } from "./hours-form";
 
 export default async function BusinessPage({
   params,
@@ -25,7 +26,7 @@ export default async function BusinessPage({
     .single();
   if (!business) notFound();
 
-  const [{ data: services }, { count: waitingCount }, team] =
+  const [{ data: services }, { count: waitingCount }, team, { data: hours }] =
     await Promise.all([
       supabase
         .from("services")
@@ -38,6 +39,10 @@ export default async function BusinessPage({
         .eq("business_id", businessId)
         .eq("status", "WAITING"),
       getTeam(businessId, business.owner_id as string),
+      supabase
+        .from("business_hours")
+        .select("day_of_week, open_time, close_time, is_closed")
+        .eq("business_id", businessId),
     ]);
 
   const canManage = role === "owner" || role === "manager";
@@ -122,6 +127,21 @@ export default async function BusinessPage({
             </p>
             <MemberList businessId={businessId} members={team ?? []} />
           </div>
+
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href={`/dashboard/${businessId}/analytics`}
+              className="rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-white hover:opacity-90"
+            >
+              View analytics →
+            </Link>
+            <Link
+              href={`/dashboard/${businessId}/appointments`}
+              className="rounded-xl border border-line bg-white px-5 py-3 text-sm font-semibold hover:border-accent hover:text-accent"
+            >
+              Appointments →
+            </Link>
+          </div>
         </div>
 
         <div className="space-y-6">
@@ -143,6 +163,16 @@ export default async function BusinessPage({
             <div className="h-fit rounded-2xl border border-line bg-white p-6">
               <h2 className="font-semibold">Invite teammate</h2>
               <InviteForm businessId={businessId} viewerRole={role} />
+            </div>
+          )}
+
+          {canManage && (
+            <div className="h-fit rounded-2xl border border-line bg-white p-6">
+              <h2 className="font-semibold">Opening hours</h2>
+              <p className="mt-1 text-sm text-ink-muted">
+                Used for appointment slots. No hours set = 09:00–17:00 daily.
+              </p>
+              <HoursForm businessId={businessId} hours={hours ?? []} />
             </div>
           )}
         </div>
