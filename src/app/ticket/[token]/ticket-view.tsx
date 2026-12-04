@@ -128,7 +128,7 @@ export function TicketView({
         </span>
       </div>
 
-      <div className="mt-6 rounded-2xl border border-line bg-white p-8 text-center">
+      <div className="mt-6 rounded-2xl border border-line bg-surface p-8 text-center">
         <p className="text-xs font-semibold uppercase tracking-widest text-ink-muted">
           {ticket.business_name}
         </p>

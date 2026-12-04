@@ -34,7 +34,7 @@ export default async function DashboardPage() {
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
         <div>
           {businesses.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-line bg-white p-10 text-center">
+            <div className="rounded-2xl border border-dashed border-line bg-surface p-10 text-center">
               <p className="font-semibold">No businesses yet</p>
               <p className="mt-1 text-sm text-ink-muted">
                 Create your first business to get a public queue link.
@@ -45,7 +45,7 @@ export default async function DashboardPage() {
               {businesses.map((b) => (
                 <li
                   key={b.id}
-                  className="rounded-2xl border border-line bg-white p-5"
+                  className="rounded-2xl border border-line bg-surface p-5"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
@@ -71,7 +71,7 @@ export default async function DashboardPage() {
                     </span>
                     <Link
                       href={`/dashboard/${b.id}`}
-                      className="rounded-lg bg-ink px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
+                      className="rounded-lg bg-ink px-3 py-1.5 text-xs font-semibold text-[var(--color-base)] hover:opacity-90"
                     >
                       Manage
                     </Link>
@@ -82,7 +82,7 @@ export default async function DashboardPage() {
           )}
         </div>
 
-        <div className="h-fit rounded-2xl border border-line bg-white p-6">
+        <div className="h-fit rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-semibold">Create a business</h2>
           <p className="mt-1 text-sm text-ink-muted">
             You can add services right after.

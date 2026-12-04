@@ -15,11 +15,12 @@ import {
 } from "recharts";
 import type { AnalyticsData } from "./actions";
 
-const ACCENT = "#4263eb";
-const SUCCESS = "#16865b";
-const DANGER = "#d64a4a";
-const WARNING = "#d99520";
-const LINE = "#e5e9f0";
+const ACCENT = "var(--color-accent)";
+const SUCCESS = "var(--color-success)";
+const DANGER = "var(--color-danger)";
+const WARNING = "var(--color-warning)";
+const LINE = "var(--color-line)";
+const TICK = "var(--color-ink-muted)";
 
 function Card({
   title,
@@ -31,7 +32,7 @@ function Card({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-line bg-white p-5">
+    <section className="rounded-2xl border border-line bg-surface p-5">
       <h2 className="font-semibold">{title}</h2>
       {hint && <p className="mt-0.5 text-xs text-ink-muted">{hint}</p>}
       <div className="mt-4 h-64">{children}</div>
@@ -67,7 +68,7 @@ export function AnalyticsCharts({ data }: { data: AnalyticsData }) {
         ].map((s) => (
           <div
             key={s.label}
-            className="rounded-2xl border border-line bg-white p-5"
+            className="rounded-2xl border border-line bg-surface p-5"
           >
             <p className="text-sm text-ink-muted">{s.label}</p>
             <p className="mt-1 text-3xl font-bold">{s.value}</p>
@@ -80,9 +81,9 @@ export function AnalyticsCharts({ data }: { data: AnalyticsData }) {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data.days}>
               <CartesianGrid stroke={LINE} vertical={false} />
-              <XAxis dataKey="label" tick={{ fontSize: 11 }} interval="preserveStartEnd" />
-              <YAxis allowDecimals={false} tick={{ fontSize: 11 }} width={32} />
-              <Tooltip />
+              <XAxis dataKey="label" tick={{ fontSize: 11, fill: TICK }} interval="preserveStartEnd" />
+              <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: TICK }} width={32} />
+              <Tooltip contentStyle={{ backgroundColor: "var(--color-surface)", border: "1px solid var(--color-line)", borderRadius: 8, color: "var(--color-ink)" }} />
               <Legend wrapperStyle={{ fontSize: 12 }} />
               <Bar dataKey="served" name="Served" fill={ACCENT} radius={[4, 4, 0, 0]} />
               <Bar dataKey="cancelled" name="Cancelled" fill={DANGER} radius={[4, 4, 0, 0]} />
@@ -95,9 +96,9 @@ export function AnalyticsCharts({ data }: { data: AnalyticsData }) {
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data.days}>
               <CartesianGrid stroke={LINE} vertical={false} />
-              <XAxis dataKey="label" tick={{ fontSize: 11 }} interval="preserveStartEnd" />
-              <YAxis tick={{ fontSize: 11 }} width={32} />
-              <Tooltip />
+              <XAxis dataKey="label" tick={{ fontSize: 11, fill: TICK }} interval="preserveStartEnd" />
+              <YAxis tick={{ fontSize: 11, fill: TICK }} width={32} />
+              <Tooltip contentStyle={{ backgroundColor: "var(--color-surface)", border: "1px solid var(--color-line)", borderRadius: 8, color: "var(--color-ink)" }} />
               <Line
                 type="monotone"
                 dataKey="avgWaitMin"
@@ -115,9 +116,9 @@ export function AnalyticsCharts({ data }: { data: AnalyticsData }) {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={hoursToShow}>
               <CartesianGrid stroke={LINE} vertical={false} />
-              <XAxis dataKey="hour" tick={{ fontSize: 11 }} interval="preserveStartEnd" />
-              <YAxis allowDecimals={false} tick={{ fontSize: 11 }} width={32} />
-              <Tooltip />
+              <XAxis dataKey="hour" tick={{ fontSize: 11, fill: TICK }} interval="preserveStartEnd" />
+              <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: TICK }} width={32} />
+              <Tooltip contentStyle={{ backgroundColor: "var(--color-surface)", border: "1px solid var(--color-line)", borderRadius: 8, color: "var(--color-ink)" }} />
               <Bar dataKey="arrivals" name="Arrivals" fill={SUCCESS} radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
@@ -132,14 +133,14 @@ export function AnalyticsCharts({ data }: { data: AnalyticsData }) {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.services} layout="vertical">
                 <CartesianGrid stroke={LINE} horizontal={false} />
-                <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11 }} />
+                <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: TICK }} />
                 <YAxis
                   type="category"
                   dataKey="name"
-                  tick={{ fontSize: 11 }}
+                  tick={{ fontSize: 11, fill: TICK }}
                   width={110}
                 />
-                <Tooltip />
+                <Tooltip contentStyle={{ backgroundColor: "var(--color-surface)", border: "1px solid var(--color-line)", borderRadius: 8, color: "var(--color-ink)" }} />
                 <Bar dataKey="count" name="Completed" radius={[0, 4, 4, 0]}>
                   {data.services.map((_, i) => (
                     <Cell
@@ -155,7 +156,7 @@ export function AnalyticsCharts({ data }: { data: AnalyticsData }) {
       </div>
 
       {data.services.some((s) => s.avgServiceMin != null) && (
-        <div className="mt-4 rounded-2xl border border-line bg-white p-5">
+        <div className="mt-4 rounded-2xl border border-line bg-surface p-5">
           <h2 className="font-semibold">Average service time</h2>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {data.services

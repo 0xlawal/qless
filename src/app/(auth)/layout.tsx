@@ -13,7 +13,7 @@ export default function AuthLayout({
       >
         Qless<span className="text-accent">.</span>
       </Link>
-      <div className="w-full max-w-sm rounded-2xl border border-line bg-white p-8">
+      <div className="w-full max-w-sm rounded-2xl border border-line bg-surface p-8">
         {children}
       </div>
     </div>

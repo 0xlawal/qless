@@ -71,7 +71,7 @@ export default async function BusinessPage({
       </div>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-line bg-white p-5">
+        <div className="rounded-2xl border border-line bg-surface p-5">
           <p className="text-sm text-ink-muted">Public queue link</p>
           <p className="mt-1 break-all font-mono text-sm">{publicUrl}</p>
           <Link
@@ -81,7 +81,7 @@ export default async function BusinessPage({
             Open public page →
           </Link>
         </div>
-        <div className="rounded-2xl border border-line bg-white p-5">
+        <div className="rounded-2xl border border-line bg-surface p-5">
           <p className="text-sm text-ink-muted">Waiting now</p>
           <p className="mt-1 text-3xl font-bold">{waitingCount ?? 0}</p>
           <Link
@@ -91,7 +91,7 @@ export default async function BusinessPage({
             Open live queue →
           </Link>
         </div>
-        <div className="rounded-2xl border border-line bg-white p-5">
+        <div className="rounded-2xl border border-line bg-surface p-5">
           <p className="text-sm text-ink-muted">Queue status</p>
           <p
             className={`mt-1 text-3xl font-bold ${business.queue_open ? "text-success" : "text-danger"}`}
@@ -131,13 +131,13 @@ export default async function BusinessPage({
           <div className="flex flex-wrap gap-3">
             <Link
               href={`/dashboard/${businessId}/analytics`}
-              className="rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-white hover:opacity-90"
+              className="rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-[var(--color-base)] hover:opacity-90"
             >
               View analytics →
             </Link>
             <Link
               href={`/dashboard/${businessId}/appointments`}
-              className="rounded-xl border border-line bg-white px-5 py-3 text-sm font-semibold hover:border-accent hover:text-accent"
+              className="rounded-xl border border-line bg-surface px-5 py-3 text-sm font-semibold hover:border-accent hover:text-accent"
             >
               Appointments →
             </Link>
@@ -146,12 +146,12 @@ export default async function BusinessPage({
 
         <div className="space-y-6">
           {canManage ? (
-            <div className="h-fit rounded-2xl border border-line bg-white p-6">
+            <div className="h-fit rounded-2xl border border-line bg-surface p-6">
               <h2 className="font-semibold">Add a service</h2>
               <AddServiceForm businessId={businessId} />
             </div>
           ) : (
-            <div className="h-fit rounded-2xl border border-line bg-white p-6 text-sm text-ink-muted">
+            <div className="h-fit rounded-2xl border border-line bg-surface p-6 text-sm text-ink-muted">
               Staff can run the queue board. Service setup needs an owner or
               manager.
             </div>
@@ -160,14 +160,14 @@ export default async function BusinessPage({
           <QrCard url={publicUrl} businessName={business.name} />
 
           {canManage && (
-            <div className="h-fit rounded-2xl border border-line bg-white p-6">
+            <div className="h-fit rounded-2xl border border-line bg-surface p-6">
               <h2 className="font-semibold">Invite teammate</h2>
               <InviteForm businessId={businessId} viewerRole={role} />
             </div>
           )}
 
           {canManage && (
-            <div className="h-fit rounded-2xl border border-line bg-white p-6">
+            <div className="h-fit rounded-2xl border border-line bg-surface p-6">
               <h2 className="font-semibold">Opening hours</h2>
               <p className="mt-1 text-sm text-ink-muted">
                 Used for appointment slots. No hours set = 09:00–17:00 daily.

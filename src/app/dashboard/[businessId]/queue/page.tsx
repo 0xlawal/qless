@@ -31,15 +31,15 @@ export default async function QueuePage({
           </p>
         </div>
         <div className="flex gap-4 text-center">
-          <div className="rounded-xl border border-line bg-white px-4 py-2">
+          <div className="rounded-xl border border-line bg-surface px-4 py-2">
             <p className="text-xl font-bold">{snap.stats.waiting}</p>
             <p className="text-xs text-ink-muted">waiting</p>
           </div>
-          <div className="rounded-xl border border-line bg-white px-4 py-2">
+          <div className="rounded-xl border border-line bg-surface px-4 py-2">
             <p className="text-xl font-bold">{snap.stats.servedToday}</p>
             <p className="text-xs text-ink-muted">served today</p>
           </div>
-          <div className="rounded-xl border border-line bg-white px-4 py-2">
+          <div className="rounded-xl border border-line bg-surface px-4 py-2">
             <p className="text-xl font-bold">
               {snap.stats.avgWaitMin == null
                 ? "—"

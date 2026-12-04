@@ -30,7 +30,7 @@ export default async function BookPage({
 
   return (
     <div className="min-h-screen bg-base">
-      <header className="border-b border-line bg-white">
+      <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-md items-center justify-between px-6 py-4">
           <Link href="/" className="text-lg font-bold tracking-tight">
             Qless<span className="text-accent">.</span>

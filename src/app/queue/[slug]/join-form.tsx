@@ -32,7 +32,7 @@ export function JoinForm({
 
   if (!queueOpen) {
     return (
-      <div className="rounded-2xl border border-line bg-white p-8 text-center">
+      <div className="rounded-2xl border border-line bg-surface p-8 text-center">
         <p className="text-lg font-semibold">Queue paused</p>
         <p className="mt-2 text-sm text-ink-muted">
           {businessName} has temporarily paused new entries. Please check back
@@ -44,7 +44,7 @@ export function JoinForm({
 
   if (services.length === 0) {
     return (
-      <div className="rounded-2xl border border-line bg-white p-8 text-center">
+      <div className="rounded-2xl border border-line bg-surface p-8 text-center">
         <p className="text-lg font-semibold">No services available</p>
         <p className="mt-2 text-sm text-ink-muted">
           This business hasn&apos;t added any bookable services yet.
@@ -81,7 +81,7 @@ export function JoinForm({
   return (
     <form
       onSubmit={onSubmit}
-      className="rounded-2xl border border-line bg-white p-6 sm:p-8"
+      className="rounded-2xl border border-line bg-surface p-6 sm:p-8"
     >
       <div className="space-y-4">
         <div>
@@ -92,7 +92,7 @@ export function JoinForm({
             id="join-service"
             value={serviceId}
             onChange={(e) => setServiceId(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-accent"
+            className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm outline-none focus:border-accent"
           >
             {services.map((s) => (
               <option key={s.id} value={s.id}>

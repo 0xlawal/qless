@@ -34,7 +34,7 @@ export default async function AnalyticsPage({
 
       <div className="mt-6">
         {empty ? (
-          <div className="rounded-2xl border border-dashed border-line bg-white p-10 text-center">
+          <div className="rounded-2xl border border-dashed border-line bg-surface p-10 text-center">
             <p className="font-semibold">No data yet</p>
             <p className="mt-1 text-sm text-ink-muted">
               Serve a few customers from the{" "}

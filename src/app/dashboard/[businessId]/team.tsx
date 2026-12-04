@@ -35,7 +35,7 @@ export function InviteForm({
           type="email"
           required
           placeholder="staff@example.com"
-          className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm outline-none focus:border-accent"
+          className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-accent"
         />
         <p className="mt-1 text-xs text-ink-muted">
           They must already have a Qless account (same email they signed up
@@ -50,7 +50,7 @@ export function InviteForm({
           id="invite-role"
           name="role"
           defaultValue="staff"
-          className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2 text-sm outline-none focus:border-accent"
+          className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-accent"
         >
           <option value="staff">Staff — run the queue</option>
           {viewerRole === "owner" && (
@@ -73,7 +73,7 @@ export function InviteForm({
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
+        className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-[var(--color-base)] hover:opacity-90 disabled:opacity-50"
       >
         {pending ? "Adding…" : "Add teammate"}
       </button>
@@ -96,7 +96,7 @@ export function MemberList({
       {members.map((m) => (
         <li
           key={m.userId}
-          className="flex items-center justify-between gap-3 rounded-xl border border-line bg-white p-4"
+          className="flex items-center justify-between gap-3 rounded-xl border border-line bg-surface p-4"
         >
           <div className="min-w-0">
             <p className="truncate font-medium">

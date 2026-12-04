@@ -17,7 +17,7 @@ export default function Error({
 
   return (
     <div className="flex min-h-screen flex-col bg-base text-ink">
-      <header className="border-b border-line bg-white">
+      <header className="border-b border-line bg-surface">
         <div className="mx-auto max-w-5xl px-6 py-4">
           <Link href="/" className="text-xl font-bold tracking-tight">
             Qless<span className="text-accent">.</span>
@@ -38,13 +38,13 @@ export default function Error({
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
             onClick={reset}
-            className="rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
+            className="rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-[var(--color-base)] hover:opacity-90"
           >
             Try again
           </button>
           <Link
             href="/"
-            className="rounded-xl border border-line bg-white px-5 py-2.5 text-sm font-semibold hover:border-accent hover:text-accent"
+            className="rounded-xl border border-line bg-surface px-5 py-2.5 text-sm font-semibold hover:border-accent hover:text-accent"
           >
             Back to home
           </Link>

@@ -99,7 +99,7 @@ export function BookClient({
 
   if (services.length === 0) {
     return (
-      <p className="rounded-2xl border border-line bg-white p-8 text-center text-sm text-ink-muted">
+      <p className="rounded-2xl border border-line bg-surface p-8 text-center text-sm text-ink-muted">
         No bookable services right now.
       </p>
     );
@@ -108,7 +108,7 @@ export function BookClient({
   if (done) {
     const when = new Date(done.start);
     return (
-      <div className="rounded-2xl border border-line bg-white p-8 text-center">
+      <div className="rounded-2xl border border-line bg-surface p-8 text-center">
         <p className="text-sm font-semibold uppercase tracking-widest text-success">
           Booked
         </p>
@@ -130,7 +130,7 @@ export function BookClient({
         </p>
         <Link
           href={`/queue/${businessSlug}`}
-          className="mt-6 inline-block rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
+          className="mt-6 inline-block rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-[var(--color-base)] hover:opacity-90"
         >
           Back to queue page
         </Link>
@@ -141,7 +141,7 @@ export function BookClient({
   const free = slots.filter((s) => s.available);
 
   return (
-    <div className="rounded-2xl border border-line bg-white p-6">
+    <div className="rounded-2xl border border-line bg-surface p-6">
       <div>
         <label htmlFor="book-service" className="text-sm font-medium">
           Service
@@ -150,7 +150,7 @@ export function BookClient({
           id="book-service"
           value={serviceId}
           onChange={(e) => setServiceId(e.target.value)}
-          className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-accent"
+          className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm outline-none focus:border-accent"
         >
           {services.map((s) => (
             <option key={s.id} value={s.id}>

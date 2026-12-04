@@ -17,12 +17,12 @@ export function QrCard({ url, businessName }: { url: string; businessName: strin
   }
 
   return (
-    <div className="rounded-2xl border border-line bg-white p-6 text-center">
+    <div className="rounded-2xl border border-line bg-surface p-6 text-center">
       <h2 className="font-semibold">Shop QR code</h2>
       <p className="mt-1 text-sm text-ink-muted">
         Print this — customers scan to join {businessName}&apos;s queue.
       </p>
-      <div className="mx-auto mt-4 w-fit rounded-xl border border-line bg-white p-3">
+      <div className="mx-auto mt-4 w-fit rounded-xl border border-line bg-surface p-3">
         <QRCode value={url} size={180} />
       </div>
       <p className="mt-3 break-all font-mono text-xs text-ink-muted">{url}</p>

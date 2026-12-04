@@ -4,7 +4,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 export default function Home() {
   return (
     <div className="min-h-screen bg-base text-ink">
-      <header className="border-b border-line bg-white">
+      <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
           <span className="text-xl font-bold tracking-tight">
             Qless<span className="text-accent">.</span>
@@ -43,13 +43,13 @@ export default function Home() {
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/dashboard"
-            className="rounded-xl bg-ink px-6 py-3 font-semibold text-white hover:opacity-90"
+            className="rounded-xl bg-ink px-6 py-3 font-semibold text-[var(--color-base)] hover:opacity-90"
           >
             Open the dashboard
           </Link>
           <Link
             href="https://github.com/0xlawal/qless"
-            className="rounded-xl border border-line bg-white px-6 py-3 font-semibold hover:border-accent hover:text-accent"
+            className="rounded-xl border border-line bg-surface px-6 py-3 font-semibold hover:border-accent hover:text-accent"
           >
             View on GitHub
           </Link>
@@ -72,7 +72,7 @@ export default function Home() {
           ].map((f) => (
             <div
               key={f.title}
-              className="rounded-2xl border border-line bg-white p-6"
+              className="rounded-2xl border border-line bg-surface p-6"
             >
               <h2 className="font-semibold">{f.title}</h2>
               <p className="mt-2 text-sm leading-6 text-ink-muted">{f.body}</p>
@@ -81,7 +81,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-line bg-white">
+      <footer className="border-t border-line bg-surface">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5 text-sm text-ink-muted">
           <span>Qless — skip the line, keep your spot.</span>
           <span>Built with Next.js + Supabase.</span>

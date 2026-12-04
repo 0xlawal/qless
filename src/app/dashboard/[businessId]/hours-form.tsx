@@ -32,21 +32,21 @@ export function HoursForm({
         return (
           <div
             key={d}
-            className="flex items-center gap-3 rounded-xl border border-line bg-white p-3 text-sm"
+            className="flex items-center gap-3 rounded-xl border border-line bg-surface p-3 text-sm"
           >
             <span className="w-10 font-medium">{name}</span>
             <input
               type="time"
               name={`open-${d}`}
               defaultValue={(row?.open_time ?? "09:00").slice(0, 5)}
-              className="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-accent"
+              className="rounded-lg border border-line bg-surface px-2 py-1.5 text-sm outline-none focus:border-accent"
             />
             <span className="text-ink-muted">–</span>
             <input
               type="time"
               name={`close-${d}`}
               defaultValue={(row?.close_time ?? "17:00").slice(0, 5)}
-              className="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-accent"
+              className="rounded-lg border border-line bg-surface px-2 py-1.5 text-sm outline-none focus:border-accent"
             />
             <label className="ml-auto flex items-center gap-1.5 text-xs text-ink-muted">
               <input
@@ -73,7 +73,7 @@ export function HoursForm({
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
+        className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-[var(--color-base)] hover:opacity-90 disabled:opacity-50"
       >
         {pending ? "Saving…" : "Save hours"}
       </button>

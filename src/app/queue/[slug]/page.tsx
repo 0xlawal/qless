@@ -44,7 +44,7 @@ export default async function PublicQueuePage({
 
   return (
     <div className="min-h-screen bg-base">
-      <header className="border-b border-line bg-white">
+      <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-md items-center justify-between px-6 py-4">
           <Link href="/" className="text-lg font-bold tracking-tight">
             Qless<span className="text-accent">.</span>
@@ -63,7 +63,7 @@ export default async function PublicQueuePage({
         {business.description && (
           <p className="mt-2 text-sm text-ink-muted">{business.description}</p>
         )}
-        <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-xs font-medium">
+        <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium">
           <span
             aria-hidden
             className={`h-2 w-2 rounded-full ${(waitingCount ?? 0) > 0 ? "bg-warning" : "bg-success"}`}

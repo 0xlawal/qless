@@ -36,7 +36,7 @@ export function AddServiceForm({ businessId }: { businessId: string }) {
             required
             maxLength={120}
             placeholder="Haircut"
-            className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm outline-none focus:border-accent"
+            className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-accent"
           />
         </div>
         <div>
@@ -51,7 +51,7 @@ export function AddServiceForm({ businessId }: { businessId: string }) {
             min={1}
             max={480}
             defaultValue={30}
-            className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm outline-none focus:border-accent"
+            className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-accent"
           />
         </div>
       </div>
@@ -64,7 +64,7 @@ export function AddServiceForm({ businessId }: { businessId: string }) {
           name="description"
           maxLength={500}
           placeholder="Wash included"
-          className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm outline-none focus:border-accent"
+          className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-accent"
         />
       </div>
       <label className="flex items-center gap-2 text-sm">
@@ -129,7 +129,7 @@ export function ServiceList({
       {services.map((s) => (
         <li
           key={s.id}
-          className="flex items-center justify-between gap-3 rounded-xl border border-line bg-white p-4"
+          className="flex items-center justify-between gap-3 rounded-xl border border-line bg-surface p-4"
         >
           <div>
             <p className="font-medium">

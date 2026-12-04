@@ -20,7 +20,7 @@ export function CreateBusinessForm() {
           required
           maxLength={120}
           placeholder="Sharp Cuts Barbershop"
-          className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm outline-none focus:border-accent"
+          className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-accent"
         />
       </div>
       <div>
@@ -33,7 +33,7 @@ export function CreateBusinessForm() {
           name="category"
           maxLength={80}
           placeholder="Barbershop"
-          className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm outline-none focus:border-accent"
+          className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-accent"
         />
       </div>
       <div>
@@ -47,7 +47,7 @@ export function CreateBusinessForm() {
           rows={3}
           maxLength={500}
           placeholder="Walk-ins welcome. Average wait 20–30 min at peak."
-          className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm outline-none focus:border-accent"
+          className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-accent"
         />
       </div>
       {state.error && (

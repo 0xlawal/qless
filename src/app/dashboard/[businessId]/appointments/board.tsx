@@ -29,7 +29,7 @@ function Row({
   const today = new Date().toDateString() === when.toDateString();
 
   return (
-    <li className="rounded-xl border border-line bg-white p-4">
+    <li className="rounded-xl border border-line bg-surface p-4">
       <div className="flex items-center justify-between gap-2">
         <p className="font-semibold">{appt.display_name}</p>
         <span className="text-xs text-ink-muted">
@@ -106,7 +106,7 @@ export function AppointmentsBoard({
 
   if (list.length === 0) {
     return (
-      <p className="rounded-2xl border border-dashed border-line bg-white p-8 text-center text-sm text-ink-muted">
+      <p className="rounded-2xl border border-dashed border-line bg-surface p-8 text-center text-sm text-ink-muted">
         No upcoming bookings. Share your queue link so customers can book.
       </p>
     );
