@@ -1,20 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const KEY = "qless-theme";
 
-function initialTheme(): "light" | "dark" {
-  if (typeof window === "undefined") return "light";
-  const stored = window.localStorage.getItem(KEY);
-  if (stored === "dark" || stored === "light") return stored;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-}
-
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<"light" | "dark">(initialTheme);
+  // Deterministic initial value so server and client render the same HTML.
+  // The stored/OS preference is adopted after mount (see effect below).
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+
+  useEffect(() => {
+    const stored = window.localStorage.getItem(KEY);
+    const initial =
+      stored === "dark" || stored === "light"
+        ? stored
+        : window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+    setTheme(initial);
+    document.documentElement.classList.toggle("dark", initial === "dark");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+  }, []);
 
   function toggle() {
     const next = theme === "dark" ? "light" : "dark";
@@ -27,7 +33,10 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      suppressHydrationWarning
+      aria-label={
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+      }
       className="rounded-lg border border-line px-3 py-1.5 font-medium hover:border-accent hover:text-accent"
     >
       {theme === "dark" ? "Light" : "Dark"}
