@@ -1,7 +1,7 @@
 -- Qless initial schema: multi-tenant queue management (MVP)
 -- Run with: supabase db push
 
-create extension if not exists "pgcrypto";
+create extension if not exists "pgcrypto" with schema extensions;
 
 -- Profiles mirror auth.users
 create table public.profiles (
@@ -53,7 +53,7 @@ create table public.queue_entries (
   service_id uuid not null references public.services (id) on delete restrict,
   display_name text not null check (char_length(display_name) between 1 and 60),
   ticket_number text not null,
-  access_token text not null unique default encode(gen_random_bytes(24), 'hex'),
+  access_token text not null unique default encode(extensions.gen_random_bytes(24), 'hex'),
   status text not null default 'WAITING'
     check (status in ('WAITING', 'CALLED', 'SERVING', 'COMPLETED', 'SKIPPED', 'CANCELLED')),
   sequence_number bigint generated always as identity,

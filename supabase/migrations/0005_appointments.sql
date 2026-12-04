@@ -34,7 +34,7 @@ create table public.appointments (
   end_time timestamptz not null,
   status text not null default 'BOOKED'
     check (status in ('BOOKED', 'COMPLETED', 'CANCELLED', 'NOSHOW')),
-  access_token text not null unique default encode(gen_random_bytes(24), 'hex'),
+  access_token text not null unique default encode(extensions.gen_random_bytes(24), 'hex'),
   created_at timestamptz not null default now(),
   check (end_time > start_time)
 );
