@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import { friendlyQueueError } from "@/lib/queue-errors";
 
 export interface BookService {
   id: string;
@@ -61,7 +62,7 @@ export function BookClient({
         p_day: dayStr,
       });
       if (cancelled) return;
-      if (error) setSlotError(error.message);
+      if (error) setSlotError(friendlyQueueError(error.message));
       else setSlots((data as unknown as Slot[]) ?? []);
       setLoadingSlots(false);
     }
@@ -84,7 +85,7 @@ export function BookClient({
         p_start: selected,
       });
       if (error) {
-        setError(error.message);
+        setError(friendlyQueueError(error.message));
         return;
       }
       const svc = services.find((s) => s.id === serviceId);

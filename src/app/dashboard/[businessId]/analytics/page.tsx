@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { requireMembership } from "@/lib/auth";
 import { getAnalytics } from "./actions";
 import { AnalyticsCharts } from "./charts";
+import { BackLink } from "@/components/back-link";
 
 export default async function AnalyticsPage({
   params,
@@ -21,15 +22,12 @@ export default async function AnalyticsPage({
 
   return (
     <div>
-      <Link
-        href={`/dashboard/${businessId}`}
-        className="text-sm font-medium text-ink-muted hover:text-ink"
-      >
-        ← Business overview
-      </Link>
+      <BackLink href={`/dashboard/${businessId}`}>
+        Business overview
+      </BackLink>
       <h1 className="mt-2 text-2xl font-bold">Analytics</h1>
       <p className="mt-1 text-sm text-ink-muted">
-        Real records from the last 14 days — nothing simulated.
+        Served, waiting and cancelled visits from the last 14 days.
       </p>
 
       <div className="mt-6">

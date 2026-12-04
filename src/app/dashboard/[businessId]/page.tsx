@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BackLink } from "@/components/back-link";
 import { notFound } from "next/navigation";
 import { requireMembership } from "@/lib/auth";
 import {
@@ -51,12 +52,9 @@ export default async function BusinessPage({
 
   return (
     <div>
-      <Link
-        href="/dashboard"
-        className="text-sm font-medium text-ink-muted hover:text-ink"
-      >
-        ← All businesses
-      </Link>
+      <BackLink href="/dashboard">
+        All businesses
+      </BackLink>
       <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">{business.name}</h1>
@@ -78,7 +76,7 @@ export default async function BusinessPage({
             href={`/queue/${business.slug}`}
             className="mt-3 inline-block rounded-lg border border-line px-3 py-1.5 text-xs font-semibold hover:border-accent hover:text-accent"
           >
-            Open public page →
+            Open public page
           </Link>
         </div>
         <div className="rounded-2xl border border-line bg-surface p-5">
@@ -88,7 +86,7 @@ export default async function BusinessPage({
             href={`/dashboard/${businessId}/queue`}
             className="mt-3 inline-block rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
           >
-            Open live queue →
+            Open live queue
           </Link>
         </div>
         <div className="rounded-2xl border border-line bg-surface p-5">
@@ -133,13 +131,13 @@ export default async function BusinessPage({
               href={`/dashboard/${businessId}/analytics`}
               className="rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-[var(--color-base)] hover:opacity-90"
             >
-              View analytics →
+              View analytics
             </Link>
             <Link
               href={`/dashboard/${businessId}/appointments`}
               className="rounded-xl border border-line bg-surface px-5 py-3 text-sm font-semibold hover:border-accent hover:text-accent"
             >
-              Appointments →
+              Appointments
             </Link>
           </div>
         </div>

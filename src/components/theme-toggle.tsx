@@ -30,7 +30,7 @@ export function ThemeToggle() {
       aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
       className="rounded-lg border border-line px-3 py-1.5 font-medium hover:border-accent hover:text-accent"
     >
-      {theme === "dark" ? "☀ Light" : "☾ Dark"}
+      {theme === "dark" ? "Light" : "Dark"}
     </button>
   );
 }

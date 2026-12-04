@@ -85,7 +85,7 @@ export default async function PublicQueuePage({
             href={`/book/${slug}`}
             className="font-semibold text-accent hover:underline"
           >
-            Or book an appointment ahead →
+            Or book an appointment ahead
           </Link>
         </p>
         <p className="mt-3 text-center text-xs text-ink-muted">

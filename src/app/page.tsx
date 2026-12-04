@@ -29,15 +29,14 @@ export default function Home() {
 
       <main className="mx-auto max-w-5xl px-6 py-16 sm:py-24">
         <p className="text-sm font-semibold uppercase tracking-widest text-accent">
-          Queue management for service businesses
+          Walk-in queues and appointments, without the paper list
         </p>
         <h1 className="mt-4 max-w-2xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-          Join the queue. Know your place. Spend your waiting time better.
+          Take a ticket from your phone. We text you when it’s your turn.
         </h1>
         <p className="mt-5 max-w-xl text-lg text-ink-muted">
-          Qless lets customers scan a code, join a business queue from their
-          phone, and watch their position update live — while staff run the
-          whole queue from one dashboard.
+          Customers scan a code, join from their phone, and watch their place
+          update live — while staff run the whole queue from one dashboard.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
@@ -48,10 +47,10 @@ export default function Home() {
             Open the dashboard
           </Link>
           <Link
-            href="https://github.com/0xlawal/qless"
+            href="/signup"
             className="rounded-xl border border-line bg-surface px-6 py-3 font-semibold hover:border-accent hover:text-accent"
           >
-            View on GitHub
+            Create your business
           </Link>
         </div>
 
@@ -84,7 +83,7 @@ export default function Home() {
       <footer className="border-t border-line bg-surface">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5 text-sm text-ink-muted">
           <span>Qless — skip the line, keep your spot.</span>
-          <span>Built with Next.js + Supabase.</span>
+          <span>For barbershops, salons, clinics and repair shops.</span>
         </div>
       </footer>
     </div>

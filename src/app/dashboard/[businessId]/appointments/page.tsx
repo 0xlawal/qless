@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { requireMembership } from "@/lib/auth";
 import { getStaffAppointments } from "./actions";
 import { AppointmentsBoard } from "./board";
+import { BackLink } from "@/components/back-link";
 
 export default async function AppointmentsPage({
   params,
@@ -14,12 +14,9 @@ export default async function AppointmentsPage({
 
   return (
     <div>
-      <Link
-        href={`/dashboard/${businessId}`}
-        className="text-sm font-medium text-ink-muted hover:text-ink"
-      >
-        ← Business overview
-      </Link>
+      <BackLink href={`/dashboard/${businessId}`}>
+        Business overview
+      </BackLink>
       <h1 className="mt-2 text-2xl font-bold">
         Appointments ({list.length})
       </h1>

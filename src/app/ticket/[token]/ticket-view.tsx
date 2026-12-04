@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import { friendlyQueueError } from "@/lib/queue-errors";
 
 export interface TicketData {
   id: string;
@@ -98,7 +99,7 @@ export function TicketView({
         p_token: token,
       });
       if (error) {
-        setNotice(error.message);
+        setNotice(friendlyQueueError(error.message));
         return;
       }
       await refresh();

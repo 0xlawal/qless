@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireMembership } from "@/lib/auth";
 import { getQueueSnapshot } from "./actions";
 import { QueueBoard } from "./queue-board";
+import { BackLink } from "@/components/back-link";
 
 export default async function QueuePage({
   params,
@@ -16,18 +16,15 @@ export default async function QueuePage({
 
   return (
     <div>
-      <Link
-        href={`/dashboard/${businessId}`}
-        className="text-sm font-medium text-ink-muted hover:text-ink"
-      >
-        ← {snap.business.name}
-      </Link>
+      <BackLink href={`/dashboard/${businessId}`}>
+        {snap.business.name}
+      </BackLink>
       <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">Live queue</h1>
           <p className="mt-1 font-mono text-xs text-ink-muted">
-            Public: /queue/{snap.business.slug} ·{" "}
-            {snap.business.queue_open ? "accepting joins" : "PAUSED"}
+            Customers join at /queue/{snap.business.slug} ·{" "}
+            {snap.business.queue_open ? "Accepting walk-ins" : "Paused — customers see a closed message"}
           </p>
         </div>
         <div className="flex gap-4 text-center">

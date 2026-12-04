@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { friendlyQueueError } from "@/lib/queue-errors";
 
 export interface PublicService {
   id: string;
@@ -68,7 +69,7 @@ export function JoinForm({
         p_idempotency_key: idemKey.current,
       });
       if (error) {
-        setError(error.message);
+        setError(friendlyQueueError(error.message));
         return;
       }
       const ticket = data as unknown as { access_token: string };
@@ -117,7 +118,7 @@ export function JoinForm({
             className="mt-1 w-full rounded-lg border border-line px-3 py-2.5 text-sm outline-none focus:border-accent"
           />
           <p className="mt-1 text-xs text-ink-muted">
-            Shown on the in-shop screen so staff can call you.
+            Your name appears on the shop screen so staff can call you.
           </p>
         </div>
         {error && (
