@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 async function signOut() {
   "use server";
@@ -34,7 +35,8 @@ export default async function DashboardLayout({
             <span className="hidden text-ink-muted sm:inline">
               {user.email}
             </span>
-            <form action={signOut}>
+            <ThemeToggle />
+          <form action={signOut}>
               <button
                 type="submit"
                 className="rounded-lg border border-line px-3 py-1.5 font-medium hover:border-danger hover:text-danger"

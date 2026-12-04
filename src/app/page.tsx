@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function Home() {
   return (
@@ -21,6 +22,7 @@ export default function Home() {
             >
               Create business
             </Link>
+            <ThemeToggle />
           </nav>
         </div>
       </header>

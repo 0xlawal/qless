@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-base: #f8f9fb;
   --color-ink: #172033;
@@ -20,4 +22,13 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.dark body {
+  --background: #0f1420;
+  --foreground: #e8ecf4;
+  --color-base: #0f1420;
+  --color-ink: #e8ecf4;
+  --color-ink-muted: #9aa4b8;
+  --color-line: #263049;
 }
