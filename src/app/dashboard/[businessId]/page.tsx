@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BackLink } from "@/components/back-link";
 import { notFound } from "next/navigation";
 import { requireMembership } from "@/lib/auth";
+import { apiServer } from "@/lib/api-server";
 import {
   AddServiceForm,
   QueueToggle,
@@ -18,33 +19,28 @@ export default async function BusinessPage({
   params: Promise<{ businessId: string }>;
 }) {
   const { businessId } = await params;
-  const { supabase, role } = await requireMembership(businessId);
+  const { role } = await requireMembership(businessId);
 
-  const { data: business } = await supabase
-    .from("businesses")
-    .select("id, name, slug, description, category, queue_open, owner_id")
-    .eq("id", businessId)
-    .single();
-  if (!business) notFound();
-
-  const [{ data: services }, { count: waitingCount }, team, { data: hours }] =
-    await Promise.all([
-      supabase
-        .from("services")
-        .select("id, name, description, duration_minutes, is_active")
-        .eq("business_id", businessId)
-        .order("name"),
-      supabase
-        .from("queue_entries")
-        .select("id", { count: "exact", head: true })
-        .eq("business_id", businessId)
-        .eq("status", "WAITING"),
-      getTeam(businessId, business.owner_id as string),
-      supabase
-        .from("business_hours")
-        .select("day_of_week, open_time, close_time, is_closed")
-        .eq("business_id", businessId),
-    ]);
+  let detail: {
+    business: {
+      id: string; name: string; slug: string; description: string | null;
+      category: string | null; queue_open: boolean;
+    } | null;
+    services: { id: string; name: string; description: string | null; duration_minutes: number; is_active: boolean }[];
+    waitingCount: number;
+    hours: { day_of_week: number; open_time: string; close_time: string; is_closed: boolean }[];
+  } | null = null;
+  try {
+    detail = await apiServer(`/api/businesses/${businessId}`);
+  } catch {
+    detail = null;
+  }
+  if (!detail?.business) notFound();
+  const { business } = detail;
+  const services = detail.services;
+  const waitingCount = detail.waitingCount;
+  const hours = detail.hours;
+  const team = await getTeam(businessId);
 
   const canManage = role === "owner" || role === "manager";
   const appUrl = (process.env.NEXT_PUBLIC_APP_URL ?? "").replace(/\/$/, "");

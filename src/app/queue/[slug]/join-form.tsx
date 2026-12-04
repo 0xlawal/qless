@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { apiPublicClient } from "@/lib/api-client";
 import { friendlyQueueError } from "@/lib/queue-errors";
 
 export interface PublicService {
@@ -61,19 +61,23 @@ export function JoinForm({
     setError(null);
     setLoading(true);
     try {
-      const supabase = createClient();
-      const { data, error } = await supabase.rpc("join_queue", {
-        p_business_id: businessId,
-        p_service_id: serviceId,
-        p_display_name: trimmed,
-        p_idempotency_key: idemKey.current,
-      });
-      if (error) {
-        setError(friendlyQueueError(error.message));
-        return;
-      }
-      const ticket = data as unknown as { access_token: string };
+      const ticket = await apiPublicClient<{ access_token: string }>(
+        "/api/public/join",
+        {
+          method: "POST",
+          body: {
+            businessId,
+            serviceId,
+            displayName: trimmed,
+            idempotencyKey: idemKey.current,
+          },
+        },
+      );
       router.push(`/ticket/${ticket.access_token}`);
+    } catch (err) {
+      setError(
+        friendlyQueueError(err instanceof Error ? err.message : "Join failed."),
+      );
     } finally {
       setLoading(false);
     }

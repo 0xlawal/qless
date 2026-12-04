@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import { apiPublicClient } from "@/lib/api-client";
 import { friendlyQueueError } from "@/lib/queue-errors";
 
 export interface TicketData {
@@ -41,11 +42,14 @@ export function TicketView({
   const [notice, setNotice] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
-    const supabase = createClient();
-    const { data, error } = await supabase.rpc("get_ticket", {
-      p_token: token,
-    });
-    if (!error && data) setTicket(data as unknown as TicketData);
+    try {
+      const data = await apiPublicClient<TicketData>(
+        `/api/public/ticket/${encodeURIComponent(token)}`,
+      );
+      setTicket(data);
+    } catch {
+      // Keep last known ticket on transient failures.
+    }
   }, [token]);
 
   // Realtime subscription for this ticket. No fetch on mount: the server
@@ -94,15 +98,15 @@ export function TicketView({
     setCancelling(true);
     setNotice(null);
     try {
-      const supabase = createClient();
-      const { error } = await supabase.rpc("cancel_ticket", {
-        p_token: token,
-      });
-      if (error) {
-        setNotice(friendlyQueueError(error.message));
-        return;
-      }
+      await apiPublicClient(
+        `/api/public/ticket/${encodeURIComponent(token)}/cancel`,
+        { method: "POST" },
+      );
       await refresh();
+    } catch (e) {
+      setNotice(
+        friendlyQueueError(e instanceof Error ? e.message : "Cancel failed."),
+      );
     } finally {
       setCancelling(false);
     }

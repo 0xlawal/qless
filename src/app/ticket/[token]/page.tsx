@@ -1,22 +1,16 @@
+import { apiPublic } from "@/lib/api-server";
 import { TicketView, type TicketData } from "./ticket-view";
 
 export const dynamic = "force-dynamic";
 
 async function fetchTicket(token: string): Promise<TicketData | null> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-  const res = await fetch(`${url}/rest/v1/rpc/get_ticket`, {
-    method: "POST",
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ p_token: token }),
-    cache: "no-store",
-  });
-  if (!res.ok) return null;
-  return (await res.json()) as TicketData;
+  try {
+    return await apiPublic<TicketData>(
+      `/api/public/ticket/${encodeURIComponent(token)}`,
+    );
+  } catch {
+    return null;
+  }
 }
 
 export default async function TicketPage({

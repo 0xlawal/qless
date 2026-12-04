@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { apiPublic } from "@/lib/api-server";
 import { BookClient } from "./book-client";
 
 export const dynamic = "force-dynamic";
@@ -11,22 +11,17 @@ export default async function BookPage({
   params: Promise<{ businessSlug: string }>;
 }) {
   const { businessSlug } = await params;
-  const supabase = await createClient();
-
-  const { data: business } = await supabase
-    .from("businesses")
-    .select("id, name")
-    .eq("slug", businessSlug)
-    .eq("is_active", true)
-    .single();
-  if (!business) notFound();
-
-  const { data: services } = await supabase
-    .from("services")
-    .select("id, name, description, duration_minutes")
-    .eq("business_id", business.id)
-    .eq("is_active", true)
-    .order("name");
+  let data: {
+    business: { id: string; name: string };
+    services: { id: string; name: string; description: string | null; duration_minutes: number }[];
+  } | null = null;
+  try {
+    data = await apiPublic(`/api/public/by-slug/${businessSlug}`);
+  } catch {
+    data = null;
+  }
+  if (!data?.business) notFound();
+  const { business } = data;
 
   return (
     <div className="min-h-screen bg-base">
@@ -60,7 +55,7 @@ export default async function BookPage({
             businessId={business.id}
             businessName={business.name}
             businessSlug={businessSlug}
-            services={services ?? []}
+            services={data.services ?? []}
           />
         </div>
       </main>

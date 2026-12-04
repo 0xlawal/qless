@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/client";
+import { apiPublicClient } from "@/lib/api-client";
 import { friendlyQueueError } from "@/lib/queue-errors";
 
 export interface BookService {
@@ -55,15 +55,18 @@ export function BookClient({
       setLoadingSlots(true);
       setSlotError(null);
       setSelected(null);
-      const supabase = createClient();
-      const { data, error } = await supabase.rpc("get_availability", {
-        p_business_id: businessId,
-        p_service_id: serviceId,
-        p_day: dayStr,
-      });
-      if (cancelled) return;
-      if (error) setSlotError(friendlyQueueError(error.message));
-      else setSlots((data as unknown as Slot[]) ?? []);
+      try {
+        const res = await apiPublicClient<{ slots: Slot[] }>(
+          `/api/public/availability?businessId=${businessId}&serviceId=${serviceId}&day=${dayStr}`,
+        );
+        if (cancelled) return;
+        setSlots(res.slots ?? []);
+      } catch (e) {
+        if (cancelled) return;
+        setSlotError(
+          friendlyQueueError(e instanceof Error ? e.message : "Load failed."),
+        );
+      }
       setLoadingSlots(false);
     }
     load();
@@ -77,22 +80,27 @@ export function BookClient({
     setError(null);
     setBooking(true);
     try {
-      const supabase = createClient();
-      const { data, error } = await supabase.rpc("book_appointment", {
-        p_business_id: businessId,
-        p_service_id: serviceId,
-        p_display_name: name.trim(),
-        p_start: selected,
-      });
-      if (error) {
-        setError(friendlyQueueError(error.message));
-        return;
-      }
-      const svc = services.find((s) => s.id === serviceId);
+      const res = await apiPublicClient<{ start_time: string }>(
+        "/api/public/book",
+        {
+          method: "POST",
+          body: {
+            businessId,
+            serviceId,
+            displayName: name.trim(),
+            start: selected,
+          },
+        },
+      );
+      const svc = services.find((sv) => sv.id === serviceId);
       setDone({
-        start: (data as unknown as { start_time: string }).start_time,
+        start: res.start_time,
         service: svc?.name ?? "Service",
       });
+    } catch (e) {
+      setError(
+        friendlyQueueError(e instanceof Error ? e.message : "Booking failed."),
+      );
     } finally {
       setBooking(false);
     }

@@ -17,9 +17,9 @@ export function ThemeToggle() {
         : window.matchMedia("(prefers-color-scheme: dark)").matches
           ? "dark"
           : "light";
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setTheme(initial);
     document.documentElement.classList.toggle("dark", initial === "dark");
-    // eslint-disable-next-line react-hooks/set-state-in-effect
   }, []);
 
   function toggle() {

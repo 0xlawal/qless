@@ -1,28 +1,37 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
+import { apiServer } from "@/lib/api-server";
 import { CreateBusinessForm } from "./create-business-form";
 
-export default async function DashboardPage() {
-  const { user, supabase } = await requireUser();
-  const { data: memberships } = await supabase
-    .from("business_members")
-    .select("role, businesses(id, name, slug, category, queue_open)")
-    .eq("user_id", user.id)
-    .order("created_at", { ascending: false });
+interface Membership {
+  role: string;
+  businesses: {
+    id: string;
+    name: string;
+    slug: string;
+    category: string | null;
+    queue_open: boolean;
+  };
+}
 
-  const businesses =
-    memberships
-      ?.map((m) => ({
-        role: m.role as string,
-        ...(m.businesses as unknown as {
-          id: string;
-          name: string;
-          slug: string;
-          category: string | null;
-          queue_open: boolean;
-        }),
-      }))
-      .filter((b) => b.id) ?? [];
+export default async function DashboardPage() {
+  const { user } = await requireUser();
+  void user;
+  let businesses: (Membership["businesses"] & { role: string })[] = [];
+  try {
+    const data = await apiServer<{ memberships: Membership[] }>(
+      "/api/businesses",
+    );
+    businesses =
+      data.memberships
+        ?.map((m) => ({
+          role: m.role as string,
+          ...(m.businesses as unknown as Membership["businesses"]),
+        }))
+        .filter((b) => b.id) ?? [];
+  } catch {
+    businesses = [];
+  }
 
   return (
     <div>

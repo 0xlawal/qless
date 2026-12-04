@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { apiPublic } from "@/lib/api-server";
 import { JoinForm } from "./join-form";
 
 export const dynamic = "force-dynamic";
@@ -11,36 +11,19 @@ export default async function PublicQueuePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const supabase = await createClient();
-
-  const { data: business } = await supabase
-    .from("businesses")
-    .select("id, name, description, category")
-    .eq("slug", slug)
-    .eq("is_active", true)
-    .single();
-  if (!business) notFound();
-
-  // Queue open/closed + live waiting count (public board policy allows this).
-  const [{ data: status }, { data: services }, { count: waitingCount }] =
-    await Promise.all([
-      supabase
-        .from("businesses")
-        .select("queue_open")
-        .eq("id", business.id)
-        .single(),
-      supabase
-        .from("services")
-        .select("id, name, description, duration_minutes")
-        .eq("business_id", business.id)
-        .eq("is_active", true)
-        .order("name"),
-      supabase
-        .from("queue_entries")
-        .select("id", { count: "exact", head: true })
-        .eq("business_id", business.id)
-        .eq("status", "WAITING"),
-    ]);
+  let data: {
+    business: { id: string; name: string; description: string | null; category: string | null };
+    queueOpen: boolean;
+    services: { id: string; name: string; description: string | null; duration_minutes: number }[];
+    waitingCount: number;
+  } | null = null;
+  try {
+    data = await apiPublic(`/api/public/by-slug/${slug}`);
+  } catch {
+    data = null;
+  }
+  if (!data?.business) notFound();
+  const { business } = data;
 
   return (
     <div className="min-h-screen bg-base">
@@ -66,17 +49,17 @@ export default async function PublicQueuePage({
         <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium">
           <span
             aria-hidden
-            className={`h-2 w-2 rounded-full ${(waitingCount ?? 0) > 0 ? "bg-warning" : "bg-success"}`}
+            className={`h-2 w-2 rounded-full ${(data.waitingCount ?? 0) > 0 ? "bg-warning" : "bg-success"}`}
           />
-          {waitingCount ?? 0} waiting now
+          {data.waitingCount ?? 0} waiting now
         </p>
 
         <div className="mt-6">
           <JoinForm
             businessId={business.id}
             businessName={business.name}
-            queueOpen={status?.queue_open ?? false}
-            services={services ?? []}
+            queueOpen={data.queueOpen}
+            services={data.services ?? []}
           />
         </div>
 

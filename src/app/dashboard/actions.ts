@@ -1,15 +1,10 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
 import { businessSchema } from "@/lib/validation/queue";
-import { slugify } from "@/lib/slug";
+import { apiServer } from "@/lib/api-server";
 
 export type ActionResult = { error?: string; ok?: boolean };
-
-function randomSuffix(): string {
-  return Math.random().toString(36).slice(2, 8);
-}
 
 export async function createBusiness(
   _prev: ActionResult,
@@ -24,51 +19,21 @@ export async function createBusiness(
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? "Invalid input." };
   }
-
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
-
-  // Ensure profile row exists for FK references.
-  await supabase.from("profiles").upsert(
-    { id: user.id, email: user.email, full_name: user.user_metadata?.full_name ?? null },
-    { onConflict: "id" },
-  );
-
-  const baseSlug = slugify(parsed.data.name);
-  let slug = `${baseSlug}-${randomSuffix()}`;
-
-  // Retry on the rare slug collision.
-  for (let attempt = 0; attempt < 3; attempt++) {
-    const { data, error } = await supabase
-      .from("businesses")
-      .insert({
-        owner_id: user.id,
+  // NB: redirect() throws — it must sit outside try/catch or the catch
+  // swallows the redirect and returns a bogus error.
+  let id: string;
+  try {
+    const data = await apiServer<{ id: string }>("/api/businesses", {
+      method: "POST",
+      body: {
         name: parsed.data.name,
-        slug,
-        description: parsed.data.description ?? null,
-        category: parsed.data.category ?? null,
-        timezone: parsed.data.timezone,
-      })
-      .select("id")
-      .single();
-
-    if (!error && data) {
-      await supabase.from("business_members").insert({
-        business_id: data.id,
-        user_id: user.id,
-        role: "owner",
-      });
-      redirect(`/dashboard/${data.id}`);
-    }
-
-    if (error && error.code === "23505") {
-      slug = `${baseSlug}-${randomSuffix()}`;
-      continue;
-    }
-    return { error: error?.message ?? "Could not create business." };
+        description: parsed.data.description,
+        category: parsed.data.category,
+      },
+    });
+    id = data.id;
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Could not create business." };
   }
-  return { error: "Could not create business — please try again." };
+  redirect(`/dashboard/${id}`);
 }
