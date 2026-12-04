@@ -47,9 +47,10 @@ export function TicketView({
     if (!error && data) setTicket(data as unknown as TicketData);
   }, [token]);
 
-  // Initial fetch + realtime subscription on this entry's business queue.
+  // Realtime subscription for this ticket. No fetch on mount: the server
+  // already rendered fresh ticket data into `initial`, and the poll +
+  // refocus refetch below reconcile anything newer.
   useEffect(() => {
-    refresh();
     const supabase = createClient();
     const channel = supabase
       .channel(`ticket-${ticket.id}`)

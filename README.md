@@ -8,10 +8,10 @@ medium-sized service businesses — barbershops, salons, repair shops, clinics
 and watch their position update live. Staff run the whole queue from one
 dashboard.
 
-> Status: **MVP in active development** (Phase 2 — business management
-> live). Core queue engine, realtime tickets and staff board are being built
-> milestone by milestone. Anything not yet implemented is marked as such
-> below — no exaggerated claims.
+> Status: **MVP feature-complete.** Walk-in queues, live tickets, staff
+> board, team invites, analytics, appointments and business hours are all
+> implemented and verified against Supabase. Current work is hardening +
+> launch (metadata, error pages, docs, licence, production deploy).
 
 ## Features
 
@@ -40,11 +40,17 @@ Apply migrations in order in the Supabase SQL editor (or
 1. `supabase/migrations/0001_initial_schema.sql`
 2. `supabase/migrations/0002_row_level_security.sql` — multi-tenant RLS,
    public reads for the live board, audit trail, realtime publication.
+3. `supabase/migrations/0003_queue_rpcs.sql` — join, call-next, transitions,
+   ticket lookup, cancel.
+4. `supabase/migrations/0004_profile_lookup.sql` — `find_profile_by_email`
+   for team invites (revoked from anon).
+5. `supabase/migrations/0005_appointments.sql` — business hours,
+   appointments, availability/booking RPCs, realtime publication.
 
 ## Tech stack
 
 Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Supabase
-(Postgres + Auth + Realtime) · Zod · React Hook Form · Vitest.
+(Postgres + Auth + Realtime) · Zod · Vitest.
 
 ## Getting started
 
@@ -56,8 +62,8 @@ cp .env.example .env.local   # fill in Supabase keys
 npm run dev
 ```
 
-Database: apply `supabase/migrations/0001_initial_schema.sql`
-(`supabase db push` or run it in the Supabase SQL editor).
+Database: apply migrations `0001`–`0005` in order (see Database setup
+above) via `supabase db push` or the Supabase SQL editor.
 
 ## Environment variables
 
@@ -86,9 +92,9 @@ npm run build
 
 Phase 1 foundation → Phase 2 business setup → Phase 3 queue engine →
 Phase 4 customer UI → Phase 5 employee dashboard → Phase 6 analytics +
-appointments → Phase 7 hardening + launch. See `docs/` (coming) for
-architecture, database, API and security notes.
+appointments → Phase 7 hardening + launch. See `docs/` for architecture,
+database, API, security and deployment notes.
 
 ## Licence
 
-MIT (to be added).
+MIT — see [LICENSE](LICENSE).

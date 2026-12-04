@@ -81,7 +81,7 @@ export default function Home() {
 
       <footer className="border-t border-line bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5 text-sm text-ink-muted">
-          <span>Qless — MVP in active development.</span>
+          <span>Qless — skip the line, keep your spot.</span>
           <span>Built with Next.js + Supabase.</span>
         </div>
       </footer>
