@@ -5,20 +5,20 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-base text-ink">
       <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <span className="text-xl font-bold tracking-tight">
             Qless<span className="text-accent">.</span>
           </span>
-          <nav className="flex items-center gap-3 text-sm font-medium">
+          <nav className="flex flex-wrap items-center justify-end gap-2 text-sm font-medium sm:gap-3">
             <Link
               href="/login"
-              className="rounded-lg border border-line px-4 py-2 hover:border-accent hover:text-accent"
+              className="whitespace-nowrap rounded-lg border border-line px-3 py-2 hover:border-accent hover:text-accent sm:px-4"
             >
               Business login
             </Link>
             <Link
               href="/signup"
-              className="rounded-lg bg-accent px-4 py-2 text-white hover:opacity-90"
+              className="whitespace-nowrap rounded-lg bg-accent px-3 py-2 text-white hover:opacity-90 sm:px-4"
             >
               Create business
             </Link>
@@ -27,7 +27,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-6 py-16 sm:py-24">
+      <main className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
         <p className="text-sm font-semibold uppercase tracking-widest text-accent">
           Walk-in queues and appointments, without the paper list
         </p>
@@ -41,10 +41,10 @@ export default function Home() {
 
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
-            href="/dashboard"
+            href="/login"
             className="rounded-xl bg-ink px-6 py-3 font-semibold text-[var(--color-base)] hover:opacity-90"
           >
-            Open the dashboard
+            Business sign in
           </Link>
           <Link
             href="/signup"
@@ -53,6 +53,74 @@ export default function Home() {
             Create your business
           </Link>
         </div>
+
+        <section aria-label="Product preview" className="mt-16">
+          <h2 className="text-lg font-bold">See it in action</h2>
+          <p className="mt-1 text-sm text-ink-muted">
+            What customers and staff see, side by side.
+          </p>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <div className="rounded-2xl border border-line bg-surface p-6">
+              <p className="text-xs font-semibold uppercase tracking-widest text-ink-muted">
+                Customer ticket
+              </p>
+              <div className="mx-auto mt-4 max-w-xs rounded-2xl border border-line bg-base p-5 text-center">
+                <p className="text-sm text-ink-muted">You are number</p>
+                <p className="mt-1 text-5xl font-bold tracking-tight">3</p>
+                <p className="mt-2 text-sm font-medium text-accent">
+                  About 12 minutes away
+                </p>
+                <div
+                  className="mt-4 h-2 overflow-hidden rounded-full bg-line"
+                  aria-hidden="true"
+                >
+                  <div className="h-full w-2/3 rounded-full bg-accent" />
+                </div>
+                <p className="mt-3 text-xs text-ink-muted">
+                  Ticket A14 · barbershop queue
+                </p>
+              </div>
+              <p className="mt-4 text-sm leading-6 text-ink-muted">
+                Position and wait update live on the customer’s phone — no
+                refresh, no app download.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-line bg-surface p-6">
+              <p className="text-xs font-semibold uppercase tracking-widest text-ink-muted">
+                Staff queue board
+              </p>
+              <div className="mt-4 rounded-2xl border border-line bg-base p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-sm font-semibold">Now serving · A12</p>
+                  <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">
+                    Call next
+                  </span>
+                </div>
+                <ul className="mt-4 space-y-2 text-sm">
+                  {[
+                    ["A13", "Amara", "waiting"],
+                    ["A14", "Jon", "waiting"],
+                    ["A15", "Priya", "waiting"],
+                  ].map(([ticket, name, status]) => (
+                    <li
+                      key={ticket}
+                      className="flex items-center justify-between rounded-lg border border-line bg-surface px-3 py-2"
+                    >
+                      <span className="font-semibold">
+                        {ticket} <span className="font-normal text-ink-muted">· {name}</span>
+                      </span>
+                      <span className="text-xs text-ink-muted">{status}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p className="mt-4 text-sm leading-6 text-ink-muted">
+                Staff call the next customer, skip no-shows, or cancel tickets —
+                all from one dashboard.
+              </p>
+            </div>
+          </div>
+        </section>
 
         <section className="mt-16 grid gap-4 sm:grid-cols-3">
           {[
@@ -81,7 +149,7 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-line bg-surface">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5 text-sm text-ink-muted">
+        <div className="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-5 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <span>Qless — skip the line, keep your spot.</span>
           <span>For barbershops, salons, clinics and repair shops.</span>
         </div>
