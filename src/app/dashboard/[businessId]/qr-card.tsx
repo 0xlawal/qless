@@ -17,7 +17,8 @@ export function QrCard({ url, businessName }: { url: string; businessName: strin
   }
 
   return (
-    <div className="rounded-2xl border border-line bg-surface p-6 text-center">
+    <>
+    <div className="rounded-2xl border border-line bg-surface p-6 text-center print:hidden">
       <h2 className="font-semibold">Shop QR code</h2>
       <p className="mt-1 text-sm text-ink-muted">
         Print this — customers scan to join {businessName}&apos;s queue.
@@ -41,5 +42,15 @@ export function QrCard({ url, businessName }: { url: string; businessName: strin
         </button>
       </div>
     </div>
+    {/* Print-only sheet: QR code alone */}
+    <div id="qr-print-sheet" className="hidden text-center print:block">
+      <h1 className="text-2xl font-bold text-black">{businessName}</h1>
+      <p className="mt-1 text-sm text-black">Scan to join the queue</p>
+      <div className="mx-auto mt-6 w-fit">
+        <QRCode value={url} size={320} />
+      </div>
+      <p className="mt-6 break-all font-mono text-xs text-black">{url}</p>
+    </div>
+    </>
   );
 }
