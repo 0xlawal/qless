@@ -8,11 +8,12 @@
 
 ## 1. The problem in one paragraph
 
-Qless works, but a stranger landing on the homepage cannot *try* it, cannot see
-what it *costs*, and cannot tell whether it was built for *their* kind of shop.
-Every persona that scored below 7 failed for one of those three reasons — not
-because the product is weak, but because the page asks them to sign up before
-it has earned it. The engineering is ahead of the marketing surface.
+Qless works, but a stranger landing on the homepage cannot *try* it and cannot
+tell whether it was built for *their* kind of shop. Worse, the headline promises
+something the product does not do. Every persona that scored below 7 failed for
+one of those reasons — not because the product is weak, but because the page
+asks them to sign up before it has earned it. The engineering is ahead of the
+marketing surface.
 
 ---
 
@@ -20,8 +21,8 @@ it has earned it. The engineering is ahead of the marketing surface.
 
 | # | Problem | Evidence | Personas hurt |
 |---|---|---|---|
-| 1 | No way to try without an account | `/dashboard` → `/login`; no public demo queue | 15 walk-in, 12 booker, 18 barber |
-| 2 | No pricing page | no `/pricing` route | 18 barber, 14 salon, 10 repair |
+| 1 | **Headline claims SMS that does not exist** | `page.tsx:35` "We text you when it's your turn"; zero SMS code in `src/` or `backend/src/` | all — trust |
+| 2 | No way to try without an account | `/dashboard` → `/login`; no public demo queue | 15 walk-in, 12 booker, 18 barber |
 | 3 | Product reads generic, not profession-specific | `category` is free text, stored, **never read by any UI** | 12 clinic, 14 salon, 10 repair |
 | 4 | No rate limiting on public join | 20 rapid POSTs to `/api/public/join`, all processed | trust / abuse |
 | 5 | Missing security headers | only HSTS; no CSP, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` | 4 skeptic |
@@ -29,6 +30,10 @@ it has earned it. The engineering is ahead of the marketing surface.
 | 7 | No OG image | `og:image` absent — shared links render bare | all |
 | 8 | No privacy policy / terms | no route | 12 clinic, 4 skeptic |
 | 9 | Default Next 404 | unbranded | polish |
+| 10 | `.env.example` is gitignored | `.gitignore:36` `.env*` matches it — cannot be committed | onboarding |
+
+**Pricing is out of scope.** Deliberately dropped: it is a marketing surface,
+not the product, and it pulls focus from the queue itself.
 
 ---
 
@@ -64,20 +69,23 @@ existing rows to `other`. No table changes, no RPC changes, no RLS changes.
 
 | Phase | Work | Effort | Unblocks |
 |---|---|---|---|
-| A | Security headers + rate limit + `robots.txt`/`sitemap.xml` | 2–3 h | launch safety |
-| B | Public demo queue (no account, seeded, resets hourly) | 1 day | personas 1, 5, 6 |
-| C | Pricing page | 3–4 h | personas 1, 2, 4 |
+| A | Remove the false SMS claim; replace with an interactive sample queue that shows ticket progress without creating a real booking | 4–6 h | all — trust, personas 1, 5, 6 |
+| B | Security headers, `robots.txt`, sitemap, safer site-URL fallback | 2–3 h | launch safety |
+| C | Optional service price labels — owner sets, customer sees when joining or booking. **Qless displays the price only; it never takes payment.** | 4–6 h | personas 1, 2, 4 |
 | D | Profession vocabulary (scoped above) | 1 day | personas 2, 3, 4 |
-| E | OG image + branded 404 + privacy/terms | 3 h | polish, trust |
+| E | Homepage loads locally without Supabase credentials; commit `.env.example` (fix the `.gitignore` rule); update vulnerable dependencies | 2–3 h | developer onboarding |
+| F | OG image, branded 404, privacy/terms | 3 h | polish, trust |
 
-Phase A is pure hardening — no user-visible change, no risk. Phase B is the
-single highest-conversion item and the only one that requires new backend
-surface (a seeded demo business + a reset job).
+Phase A is the only one that fixes a *false statement* — it should go first
+regardless of what else is scheduled. Phase C is display-only by design: adding
+a price field is a schema change, but adding payments is not in scope and would
+scatter the project.
 
 ---
 
 ## 5. What I would not do yet
 
-- Real payments. Pricing page first, billing later — nobody has asked to pay.
+- **Pricing page.** Dropped by decision — it is not the major thing.
+- **Real payments.** Phase C shows a price; it never charges one.
 - Per-vertical feature branching. See §3.
 - A marketing site separate from the app. One repo, one deploy, still correct.
